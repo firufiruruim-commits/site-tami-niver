@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para você ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============ RESET E BASE ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 30%, #3d2a6b 60%, #2d1b4e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ============ CORAÇÕES CAINDO ============ */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            top: -60px;
+            font-size: 20px;
+            color: rgba(156, 39, 176, 0.3);
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* ============ TELA DE BOAS-VINDAS ============ */
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+
+        .screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        #welcomeScreen {
+            background: radial-gradient(ellipse at center, #2d1b4e 0%, #1a0a2e 70%, #0d0520 100%);
+            z-index: 100;
+        }
+
+        .welcome-content {
+            text-align: center;
+            padding: 40px;
+            max-width: 600px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-heart {
+            font-size: 80px;
+            color: #ce93d8;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(206, 147, 216, 0.5));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .welcome-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #e1bee7;
+            margin-bottom: 15px;
+            text-shadow: 0 0 40px rgba(206, 147, 216, 0.4);
+        }
+
+        .welcome-sub {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .welcome-btn {
+            background: linear-gradient(135deg, #9c27b0, #ce93d8);
+            color: #fff;
+            border: none;
+            padding: 18px 60px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(156, 39, 176, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(156, 39, 176, 0.6);
+        }
+
+        .welcome-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .welcome-btn:hover::after {
+            opacity: 1;
+        }
+
+        /* ============ TELA PRINCIPAL ============ */
+        #mainScreen {
+            z-index: 10;
+            padding: 20px;
+            position: relative;
+            z-index: 5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ============ CRONÔMETRO ============ */
+        .cronometro-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(206, 147, 216, 0.15);
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .cronometro-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #e1bee7;
+            margin-bottom: 10px;
+        }
+
+        .cronometro-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .cronometro-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .crono-item {
+            background: rgba(156, 39, 176, 0.15);
+            border-radius: 20px;
+            padding: 20px 10px;
+            border: 1px solid rgba(206, 147, 216, 0.2);
+        }
+
+        .crono-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ce93d8;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1;
+            display: block;
+        }
+
+        .crono-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+            display: block;
+        }
+
+        .crono-separator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #ce93d8;
+        }
+
+        @media (max-width: 500px) {
+            .crono-number { font-size: 2rem; }
+            .cronometro-grid { gap: 8px; }
+            .crono-item { padding: 15px 5px; }
+            .cronometro-section { padding: 30px 20px; }
+        }
+
+        /* ============ TEXTO EMOCIONANTE ============ */
+        .texto-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(206, 147, 216, 0.15);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .texto-display {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            line-height: 2;
+            color: #e1bee7;
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto;
+            min-height: 250px;
+            white-space: pre-wrap;
+        }
+
+        .texto-display .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.4em;
+            background: #ce93d8;
+            margin-left: 2px;
+            animation: blink 0.8s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .texto-controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-roxo {
+            background: linear-gradient(135deg, #9c27b0, #ce93d8);
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(156, 39, 176, 0.3);
+        }
+
+        .btn-roxo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(156, 39, 176, 0.5);
+        }
+
+        .btn-roxo:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ce93d8;
+            color: #ce93d8;
+            padding: 12px 38px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: rgba(206, 147, 216, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ============ BOTÃO EXTRA ============ */
+        .extra-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-extra {
+            background: linear-gradient(135deg, #7b1fa2, #ce93d8);
+            color: #fff;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(156, 39, 176, 0.4);
+            position: relative;
+            overflow: hidden;
+            display: none;
+        }
+
+        .btn-extra.show {
+            display: inline-block;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .btn-extra:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(156, 39, 176, 0.6);
+        }
+
+        .btn-extra i {
+            margin-right: 10px;
+        }
+
+        /* ============ GALÁXIA DE EU TE AMO ============ */
+        #galaxyScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(ellipse at center, #0d0520 0%, #1a0a2e 50%, #000 100%);
+            z-index: 200;
+            overflow: hidden;
+            display: none;
+            perspective: 1000px;
+        }
+
+        #galaxyScreen.active {
+            display: block;
+        }
+
+        .galaxy-close {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 300;
+            background: rgba(156, 39, 176, 0.3);
+            border: 1px solid rgba(206, 147, 216, 0.3);
+            color: #e1bee7;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .galaxy-close:hover {
+            background: rgba(156, 39, 176, 0.6);
+            transform: scale(1.1);
+        }
+
+        .galaxy-container {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: auto;
+            cursor: grab;
+            position: relative;
+        }
+
+        .galaxy-container:active {
+            cursor: grabbing;
+        }
+
+        .galaxy-inner {
+            width: 300%;
+            height: 300%;
+            position: relative;
+            transition: transform 0.1s ease-out;
+            padding: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 20px;
+        }
+
+        .galaxy-title {
+            width: 100%;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ce93d8;
+            margin-bottom: 30px;
+            text-shadow: 0 0 60px rgba(206, 147, 216, 0.5);
+            padding: 40px;
+        }
+
+        .eu-te-amo-card {
+            background: rgba(156, 39, 176, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(206, 147, 216, 0.2);
+            border-radius: 20px;
+            padding: 25px 35px;
+            min-width: 180px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+            animation: floatStar 3s ease-in-out infinite;
+        }
+
+        .eu-te-amo-card:hover {
+            transform: scale(1.1) translateY(-5px);
+            background: rgba(156, 39, 176, 0.2);
+            border-color: #ce93d8;
+            box-shadow: 0 0 40px rgba(206, 147, 216, 0.3);
+        }
+
+        .eu-te-amo-card .frase {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #e1bee7;
+            margin-bottom: 5px;
+        }
+
+        .eu-te-amo-card .lingua {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes floatStar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .eu-te-amo-card:nth-child(odd) { animation-delay: -1.5s; }
+        .eu-te-amo-card:nth-child(3n) { animation-delay: -0.8s; }
+        .eu-te-amo-card:nth-child(5n) { animation-delay: -2.2s; }
+
+        /* Estrelas da galáxia */
+        .star-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ce93d8;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* ============ RESPONSIVO ============ */
+        @media (max-width: 768px) {
+            .welcome-title { font-size: 2.5rem; }
+            .welcome-heart { font-size: 60px; }
+            .texto-display { font-size: 1.2rem; }
+            .container { padding: 10px; }
+            .cronometro-title { font-size: 1.6rem; }
+            .galaxy-title { font-size: 2.5rem; }
+            .eu-te-amo-card { min-width: 140px; padding: 18px 25px; }
+            .eu-te-amo-card .frase { font-size: 1.2rem; }
+            .galaxy-inner { width: 500%; height: 500%; }
+        }
+
+        @media (max-width: 400px) {
+            .texto-display { font-size: 1rem; }
+            .crono-number { font-size: 1.5rem; }
+            .welcome-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CORAÇÕES CAINDO NO FUNDO -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- ============ TELA DE BOAS-VINDAS ============ -->
+    <div id="welcomeScreen" class="screen">
+        <div class="welcome-content">
+            <div class="welcome-heart">💜</div>
+            <h1 class="welcome-title">Bem-vinda, meu amor</h1>
+            <p class="welcome-sub">
+                Preparei algo especial para você...<br>
+                Feito com carinho, do fundo do meu coração 💜
+            </p>
+            <button class="welcome-btn" onclick="startExperience()">
+                ✦ Começar ✦
+            </button>
+        </div>
+    </div>
+
+    <!-- ============ TELA PRINCIPAL ============ -->
+    <div id="mainScreen" class="screen">
+        <div class="container">
+
+            <!-- CRONÔMETRO -->
+            <div class="cronometro-section">
+                <h2 class="cronometro-title">⏳ Tempo até seu dia especial</h2>
+                <p class="cronometro-subtitle">Contando cada segundo até 05 de Maio</p>
+                <div class="cronometro-grid" id="cronometroGrid">
+                    <div class="crono-item">
+                        <span class="crono-number" id="dias">00</span>
+                        <span class="crono-label">Dias</span>
+                    </div>
+                    <div class="crono-item">
+                        <span class="crono-number" id="horas">00</span>
+                        <span class="crono-label">Horas</span>
+                    </div>
+                    <div class="crono-item">
+                        <span class="crono-number" id="minutos">00</span>
+                        <span class="crono-label">Minutos</span>
+                    </div>
+                    <div class="crono-item">
+                        <span class="crono-number" id="segundos">00</span>
+                        <span class="crono-label">Segundos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEXTO EMOCIONANTE -->
+            <div class="texto-section">
+                <div class="texto-display" id="textoDisplay"></div>
+                <div class="texto-controls">
+                    <button class="btn-roxo" id="btnPlay" onclick="playTexto()">
+                        ▶ Mostrar Mensagem
+                    </button>
+                    <button class="btn-outline" id="btnReplay" onclick="replayTexto()" style="display:none;">
+                        ↻ Ver novamente
+                    </button>
+                </div>
+            </div>
+
+            <!-- BOTÃO EXTRA -->
+            <div class="extra-section">
+                <button class="btn-extra" id="btnExtra" onclick="openGalaxy()">
+                    ✨ Extra Especial ✨
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============ GALÁXIA DE EU TE AMO ============ -->
+    <div id="galaxyScreen">
+        <button class="galaxy-close" onclick="closeGalaxy()">✕</button>
+        <div class="galaxy-container" id="galaxyContainer">
+            <div class="galaxy-inner" id="galaxyInner">
+                <h2 class="galaxy-title">💜 Eu Te Amo em Todas as Línguas 💜</h2>
+                <!-- Cards serão inseridos via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============================================
+        // CORAÇÕES CAINDO
+        // =============================================
+        function createHearts() {
+            const bg = document.getElementById('heartsBg');
+            const symbols = ['💜', '💜', '💜', '💜', '💜', '💜', '💜', '💜', '💜', '💜'];
+            const count = 30;
+
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (12 + Math.random() * 25) + 'px';
+                heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+                heart.style.animationDelay = (Math.random() * 15) + 's';
+                heart.style.opacity = 0.2 + Math.random() * 0.4;
+                bg.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // =============================================
+        // CRONÔMETRO
+        // =============================================
+        let targetDate;
+
+        function getNextTargetDate() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            let target = new Date(currentYear, 4, 5, 0, 0, 0); // Maio = mês 4
+
+            // Se já passou 05/05 deste ano, mira no próximo ano
+            if (now > target) {
+                target = new Date(currentYear + 1, 4, 5, 0, 0, 0);
+            }
+            return target;
+        }
+
+        function updateCronometro() {
+            targetDate = getNextTargetDate();
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                // Dia chegou! Reseta para o próximo ano
+                document.getElementById('dias').textContent = '🎉';
+                document.getElementById('horas').textContent = '🎉';
+                document.getElementById('minutos').textContent = '🎉';
+                document.getElementById('segundos').textContent = '🎉';
+
+                // Após 5 segundos, começa a contar para o próximo ano
+                setTimeout(() => {
+                    targetDate = getNextTargetDate();
+                    updateCronometro();
+                }, 5000);
+                return;
+            }
+
+            const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('dias').textContent = String(dias).padStart(2, '0');
+            document.getElementById('horas').textContent = String(horas).padStart(2, '0');
+            document.getElementById('minutos').textContent = String(minutos).padStart(2, '0');
+            document.getElementById('segundos').textContent = String(segundos).padStart(2, '0');
+        }
+
+        // Atualiza a cada segundo
+        setInterval(updateCronometro, 1000);
+        updateCronometro();
+
+        // =============================================
+        // TEXTO EMOCIONANTE (efeito letra por letra)
+        // =============================================
+        const textoCompleto = `Parabéns, gatinha! Hoje é seu dia, tá ficando veia, hein kkk. E lembrando: eu fiz isso de coração, então não liga se estiver ruim ou algo do tipo, não sou tão bom com palavras.
+
+Enfim, gatinha, eu te desejo tudo de melhor nesse mundo. Você é uma garota muito especial pra mim. Você fez coisas por mim que nem tem noção do quanto me fizeram bem nesse tempo que estivemos juntos. Eu amo cada momento com você, mesmo não sabendo demonstrar isso em palavras, eu ainda assim tento.
+
+Não vou fazer aquele mega textão, mas eu te amo muito, meu amor. Aproveita seu dia, esse é o seu presente ❤️`;
+
+        let textoIndex = 0;
+        let textoInterval = null;
+        let isPlaying = false;
+
+        function playTexto() {
+            const display = document.getElementById('textoDisplay');
+            const btnPlay = document.getElementById('btnPlay');
+            const btnReplay = document.getElementById('btnReplay');
+
+            if (isPlaying) return;
+            isPlaying = true;
+            btnPlay.disabled = true;
+            display.textContent = '';
+            textoIndex = 0;
+
+            textoInterval = setInterval(() => {
+                if (textoIndex < textoCompleto.length) {
+                    display.textContent += textoCompleto[textoIndex];
+                    textoIndex++;
+                    // Scroll automático
+                    display.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    clearInterval(textoInterval);
+                    textoInterval = null;
+                    isPlaying = false;
+                    btnPlay.style.display = 'none';
+                    btnReplay.style.display = 'inline-block';
+                    // Mostra botão extra
+                    document.getElementById('btnExtra').classList.add('show');
+                }
+            }, 30); // Velocidade: 30ms por caractere
+        }
+
+        function replayTexto() {
+            const display = document.getElementById('textoDisplay');
+            const btnPlay = document.getElementById('btnPlay');
+            const btnReplay = document.getElementById('btnReplay');
+            const btnExtra = document.getElementById('btnExtra');
+
+            if (textoInterval) {
+                clearInterval(textoInterval);
+                textoInterval = null;
+            }
+            isPlaying = false;
+            display.textContent = '';
+            textoIndex = 0;
+            btnPlay.disabled = false;
+            btnPlay.style.display = 'inline-block';
+            btnReplay.style.display = 'none';
+            btnExtra.classList.remove('show');
+        }
+
+        // =============================================
+        // FUNÇÃO DE TRANSIÇÃO
+        // =============================================
+        function startExperience() {
+            const welcome = document.getElementById('welcomeScreen');
+            welcome.classList.add('hidden');
+            setTimeout(() => {
+                welcome.style.display = 'none';
+            }, 800);
+        }
+
+        // =============================================
+        // GALÁXIA DE EU TE AMO
+        // =============================================
+        const euTeAmoData = [
+            { frase: "Eu te amo", lingua: "Português" },
+            { frase: "I love you", lingua: "Inglês" },
+            { frase: "Je t'aime", lingua: "Francês" },
+            { frase: "Te amo", lingua: "Espanhol" },
+            { frase: "Ich liebe dich", lingua: "Alemão" },
+            { frase: "Ti amo", lingua: "Italiano" },
+            { frase: "Я тебя люблю", lingua: "Russo" },
+            { frase: "愛してる", lingua: "Japonês" },
+            { frase: "我爱你", lingua: "Chinês" },
+            { frase: "사랑해", lingua: "Coreano" },
+            { frase: "انا بحبك", lingua: "Árabe" },
+            { frase: "Mahal kita", lingua: "Filipino" },
+            { frase: "Saya cinta kamu", lingua: "Indonésio" },
+            { frase: "Jag älskar dig", lingua: "Sueco" },
+            { frase: "Ik hou van jou", lingua: "Holandês" },
+            { frase: "Kocham cię", lingua: "Polonês" },
+            { frase: "Miluji tě", lingua: "Tcheco" },
+            { frase: "Szeretlek", lingua: "Húngaro" },
+            { frase: "Seni seviyorum", lingua: "Turco" },
+            { frase: "أنا أحبك", lingua: "Árabe (Egípcio)" },
+            { frase: "Eu amo-te", lingua: "Português (PT)" },
+            { frase: "Ek het jou lief", lingua: "Africâner" },
+            { frase: "Nakupenda", lingua: "Suaíli" },
+            { frase: "Tá grá agam", lingua: "Irlandês" },
+            { frase: "Eg elskar teg", lingua: "Feroês" },
+            { frase: "Minä rakastan sinua", lingua: "Finlandês" },
+            { frase: "Jeg elsker dig", lingua: "Dinamarquês" },
+            { frase: "Volim te", lingua: "Croata" },
+            { frase: "Te iubesc", lingua: "Romeno" },
+            { frase: "Σ'αγαπώ", lingua: "Grego" },
+            { frase: "אני אוהב אותך", lingua: "Hebraico" },
+            { frase: "मैं तुमसे प्यार करता हूँ", lingua: "Hindi" },
+            { frase: "Main tumse pyar karta hoon", lingua: "Hindi (romanizado)" },
+            { frase: "Jeg elsker deg", lingua: "Norueguês" },
+            { frase: "Milujem ťa", lingua: "Eslovaco" },
+            { frase: "Ljubim te", lingua: "Esloveno" },
+            { frase: "Te dua", lingua: "Albanês" },
+            { frase: "Es tevi mīlu", lingua: "Letão" },
+            { frase: "Aš tave myliu", lingua: "Lituano" },
+            { frase: "Ti voglio bene", lingua: "Italiano (afeto)" },
+            { frase: "Mo grau", lingua: "Gaélico" },
+            { frase: "Rwy'n dy garu di", lingua: "Galês" },
+            { frase: "Tha gaol agam ort", lingua: "Escocês" },
+            { frase: "Is breá liom tú", lingua: "Irlandês" },
+            { frase: "Haere mai", lingua: "Maori" },
+            { frase: "Aloha wau ia 'oe", lingua: "Havaiano" },
+            { frase: "Miyetin", lingua: "Cree" },
+            { frase: "Tlečóo", lingua: "Apache" },
+            { frase: "Pyaar karanga", lingua: "Sindi" },
+            { frase: "Naan unnai kathalikaren", lingua: "Tâmil" },
+            { frase: "Nenu ninnu premistunnanu", lingua: "Telugu" },
+            { frase: "Tumake bhalo basi", lingua: "Bengali" },
+            { frase: "Main tenu pyar karda han", lingua: "Punjabi" },
+            { frase: "Maiṁ tōṁ pyār karadā hāṁ", lingua: "Punjabi (Gurmukhi)" },
+            { frase: "Mē nī'ūḍ'ḍhaṇē prīti karu chu", lingua: "Gujarati" },
+            { frase: "Mī tujhyāvar prēma karatō", lingua: "Marathi" },
+            { frase: "Jīa tujhase pyāra karadā hā̃", lingua: "Saraiki" },
+        ];
+
+        function openGalaxy() {
+            const galaxy = document.getElementById('galaxyScreen');
+            const inner = document.getElementById('galaxyInner');
+
+            // Limpa e recria os cards (mantendo o título)
+            inner.innerHTML = `
+                <h2 class="galaxy-title">💜 Eu Te Amo em Todas as Línguas 💜</h2>
+            `;
+
+            // Adiciona estrelas de fundo
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star-particle';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = (Math.random() * 5) + 's';
+                star.style.width = (1 + Math.random() * 3) + 'px';
+                star.style.height = star.style.width;
+                inner.appendChild(star);
+            }
+
+            // Adiciona os cards
+            euTeAmoData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'eu-te-amo-card';
+                card.innerHTML = `
+                    <div class="frase">${item.frase}</div>
+                    <div class="lingua">${item.lingua}</div>
+                `;
+                inner.appendChild(card);
+            });
+
+            galaxy.style.display = 'block';
+            setTimeout(() => {
+                galaxy.classList.add('active');
+            }, 50);
+
+            // Scroll suave para o topo da galáxia
+            const container = document.getElementById('galaxyContainer');
+            container.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function closeGalaxy() {
+            const galaxy = document.getElementById('galaxyScreen');
+            galaxy.classList.remove('active');
+            setTimeout(() => {
+                galaxy.style.display = 'none';
+            }, 300);
+        }
+
+        // =============================================
+        // DRAG DA GALÁXIA (movimento livre)
+        // =============================================
+        let isDragging = false;
+        let startX, startY;
+        let scrollLeft, scrollTop;
+
+        const galaxyContainer = document.getElementById('galaxyContainer');
+
+        galaxyContainer.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            galaxyContainer.style.cursor = 'grabbing';
+            startX = e.pageX - galaxyContainer.offsetLeft;
+            startY = e.pageY - galaxyContainer.offsetTop;
+            scrollLeft = galaxyContainer.scrollLeft;
+            scrollTop = galaxyContainer.scrollTop;
+        });
+
+        galaxyContainer.addEventListener('mouseleave', () => {
+            isDragging = false;
+            galaxyContainer.style.cursor = 'grab';
+        });
+
+        galaxyContainer.addEventListener('mouseup', () => {
+            isDragging = false;
+            galaxyContainer.style.cursor = 'grab';
+        });
+
+        galaxyContainer.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const x = e.pageX - galaxyContainer.offsetLeft;
+            const y = e.pageY - galaxyContainer.offsetTop;
+            const walkX = (x - startX) * 1.5;
+            const walkY = (y - startY) * 1.5;
+            galaxyContainer.scrollLeft = scrollLeft - walkX;
+            galaxyContainer.scrollTop = scrollTop - walkY;
+        });
+
+        // Touch support
+        let touchStartX, touchStartY;
+        galaxyContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].pageX - galaxyContainer.offsetLeft;
+            touchStartY = e.touches[0].pageY - galaxyContainer.offsetTop;
+            scrollLeft = galaxyContainer.scrollLeft;
+            scrollTop = galaxyContainer.scrollTop;
+        }, { passive: true });
+
+        galaxyContainer.addEventListener('touchmove', (e) => {
+            if (!e.touches.length) return;
+            const x = e.touches[0].pageX - galaxyContainer.offsetLeft;
+            const y = e.touches[0].pageY - galaxyContainer.offsetTop;
+            const walkX = (x - touchStartX) * 1.5;
+            const walkY = (y - touchStartY) * 1.5;
+            galaxyContainer.scrollLeft = scrollLeft - walkX;
+            galaxyContainer.scrollTop = scrollTop - walkY;
+        }, { passive: true });
+
+        // =============================================
+        // INICIALIZAÇÃO
+        // =============================================
+        // Pré-carrega o display vazio
+        document.getElementById('textoDisplay').textContent = '💜 Clique no botão para ler a mensagem...';
+    </script>
+</body>
+</html>

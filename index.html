@@ -94,14 +94,8 @@
         }
 
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .welcome-heart {
@@ -173,10 +167,8 @@
 
         /* ============ TELA PRINCIPAL ============ */
         #mainScreen {
-            z-index: 10;
-            padding: 20px;
-            position: relative;
             z-index: 5;
+            padding: 20px;
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -250,14 +242,6 @@
             display: block;
         }
 
-        .crono-separator {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            color: #ce93d8;
-        }
-
         @media (max-width: 500px) {
             .crono-number { font-size: 2rem; }
             .cronometro-grid { gap: 8px; }
@@ -291,21 +275,6 @@
             margin: 0 auto;
             min-height: 250px;
             white-space: pre-wrap;
-        }
-
-        .texto-display .cursor {
-            display: inline-block;
-            width: 3px;
-            height: 1.4em;
-            background: #ce93d8;
-            margin-left: 2px;
-            animation: blink 0.8s step-end infinite;
-            vertical-align: text-bottom;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
         }
 
         .texto-controls {
@@ -392,10 +361,6 @@
             box-shadow: 0 15px 50px rgba(156, 39, 176, 0.6);
         }
 
-        .btn-extra i {
-            margin-right: 10px;
-        }
-
         /* ============ GALÁXIA DE EU TE AMO ============ */
         #galaxyScreen {
             position: fixed;
@@ -407,7 +372,6 @@
             z-index: 200;
             overflow: hidden;
             display: none;
-            perspective: 1000px;
         }
 
         #galaxyScreen.active {
@@ -439,86 +403,93 @@
             transform: scale(1.1);
         }
 
+        .galaxy-title-fixed {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ce93d8;
+            text-shadow: 0 0 60px rgba(206, 147, 216, 0.5);
+            z-index: 250;
+            text-align: center;
+            background: rgba(13, 5, 32, 0.7);
+            padding: 10px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(206, 147, 216, 0.2);
+            pointer-events: none;
+            width: 90%;
+            max-width: 500px;
+        }
+
         .galaxy-container {
             width: 100%;
             height: 100%;
-            overflow-y: auto;
-            overflow-x: auto;
-            cursor: grab;
+            overflow: hidden;
             position: relative;
         }
 
-        .galaxy-container:active {
-            cursor: grabbing;
-        }
-
-        .galaxy-inner {
-            width: 300%;
-            height: 300%;
-            position: relative;
-            transition: transform 0.1s ease-out;
-            padding: 50px;
-            display: flex;
-            flex-wrap: wrap;
-            align-content: flex-start;
-            gap: 20px;
-        }
-
-        .galaxy-title {
-            width: 100%;
-            text-align: center;
+        /* ============ EU TE AMO CAINDO ============ */
+        .eu-te-amo-falling {
+            position: absolute;
+            top: -80px;
             font-family: 'Dancing Script', cursive;
-            font-size: 4rem;
-            color: #ce93d8;
-            margin-bottom: 30px;
-            text-shadow: 0 0 60px rgba(206, 147, 216, 0.5);
-            padding: 40px;
-        }
-
-        .eu-te-amo-card {
-            background: rgba(156, 39, 176, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(206, 147, 216, 0.2);
-            border-radius: 20px;
-            padding: 25px 35px;
-            min-width: 180px;
-            text-align: center;
-            transition: all 0.3s ease;
+            font-size: 22px;
+            color: rgba(206, 147, 216, 0.6);
+            animation: fallEuTeAmo linear infinite;
+            user-select: none;
+            white-space: nowrap;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: rgba(156, 39, 176, 0.08);
+            border: 1px solid rgba(206, 147, 216, 0.1);
+            backdrop-filter: blur(5px);
+            text-shadow: 0 0 20px rgba(206, 147, 216, 0.3);
             cursor: default;
-            animation: floatStar 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+            will-change: transform;
+            z-index: 1;
         }
 
-        .eu-te-amo-card:hover {
-            transform: scale(1.1) translateY(-5px);
-            background: rgba(156, 39, 176, 0.2);
-            border-color: #ce93d8;
-            box-shadow: 0 0 40px rgba(206, 147, 216, 0.3);
-        }
-
-        .eu-te-amo-card .frase {
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.6rem;
-            color: #e1bee7;
-            margin-bottom: 5px;
-        }
-
-        .eu-te-amo-card .lingua {
-            font-size: 0.7rem;
-            color: rgba(255, 255, 255, 0.4);
-            text-transform: uppercase;
+        .eu-te-amo-falling .lingua-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.5rem;
+            color: rgba(255, 255, 255, 0.3);
+            display: block;
+            text-align: center;
             letter-spacing: 1px;
+            margin-top: 2px;
         }
 
-        @keyframes floatStar {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+        .eu-te-amo-falling:hover {
+            color: rgba(206, 147, 216, 1);
+            background: rgba(156, 39, 176, 0.2);
+            border-color: rgba(206, 147, 216, 0.4);
+            transform: scale(1.15);
+            z-index: 10;
+            text-shadow: 0 0 30px rgba(206, 147, 216, 0.6);
         }
 
-        .eu-te-amo-card:nth-child(odd) { animation-delay: -1.5s; }
-        .eu-te-amo-card:nth-child(3n) { animation-delay: -0.8s; }
-        .eu-te-amo-card:nth-child(5n) { animation-delay: -2.2s; }
+        @keyframes fallEuTeAmo {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1) translateX(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.9;
+            }
+            80% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(0.5) translateX(50px);
+                opacity: 0;
+            }
+        }
 
-        /* Estrelas da galáxia */
+        /* ============ ESTRELAS ============ */
         .star-particle {
             position: absolute;
             width: 2px;
@@ -527,11 +498,37 @@
             border-radius: 50%;
             opacity: 0.6;
             animation: twinkle 2s ease-in-out infinite;
+            z-index: 0;
         }
 
         @keyframes twinkle {
-            0%, 100% { opacity: 0.2; }
-            50% { opacity: 1; }
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.5); }
+        }
+
+        /* ============ BOTÃO VOLTAR NA GALÁXIA ============ */
+        .galaxy-back {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 300;
+            background: linear-gradient(135deg, #9c27b0, #ce93d8);
+            color: #fff;
+            border: none;
+            padding: 12px 35px;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(156, 39, 176, 0.4);
+        }
+
+        .galaxy-back:hover {
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 8px 35px rgba(156, 39, 176, 0.6);
         }
 
         /* ============ RESPONSIVO ============ */
@@ -541,22 +538,21 @@
             .texto-display { font-size: 1.2rem; }
             .container { padding: 10px; }
             .cronometro-title { font-size: 1.6rem; }
-            .galaxy-title { font-size: 2.5rem; }
-            .eu-te-amo-card { min-width: 140px; padding: 18px 25px; }
-            .eu-te-amo-card .frase { font-size: 1.2rem; }
-            .galaxy-inner { width: 500%; height: 500%; }
+            .galaxy-title-fixed { font-size: 1.3rem; padding: 8px 20px; }
+            .eu-te-amo-falling { font-size: 16px; padding: 5px 12px; }
         }
 
         @media (max-width: 400px) {
             .texto-display { font-size: 1rem; }
             .crono-number { font-size: 1.5rem; }
             .welcome-title { font-size: 2rem; }
+            .eu-te-amo-falling { font-size: 13px; padding: 4px 10px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- CORAÇÕES CAINDO NO FUNDO -->
+    <!-- FUNDO DE CORAÇÕES -->
     <div class="hearts-bg" id="heartsBg"></div>
 
     <!-- ============ TELA DE BOAS-VINDAS ============ -->
@@ -628,32 +624,29 @@
     <!-- ============ GALÁXIA DE EU TE AMO ============ -->
     <div id="galaxyScreen">
         <button class="galaxy-close" onclick="closeGalaxy()">✕</button>
-        <div class="galaxy-container" id="galaxyContainer">
-            <div class="galaxy-inner" id="galaxyInner">
-                <h2 class="galaxy-title">💜 Eu Te Amo em Todas as Línguas 💜</h2>
-                <!-- Cards serão inseridos via JS -->
-            </div>
-        </div>
+        <div class="galaxy-title-fixed">💜 Eu Te Amo em Todas as Línguas 💜</div>
+        <button class="galaxy-back" onclick="closeGalaxy()">← Voltar</button>
+        <div class="galaxy-container" id="galaxyContainer"></div>
     </div>
 
     <script>
         // =============================================
-        // CORAÇÕES CAINDO
+        // CORAÇÕES CAINDO NO FUNDO
         // =============================================
         function createHearts() {
             const bg = document.getElementById('heartsBg');
-            const symbols = ['💜', '💜', '💜', '💜', '💜', '💜', '💜', '💜', '💜', '💜'];
-            const count = 30;
+            const symbols = ['💜', '💜', '💜', '💜', '💜', '💜', '💜', '💜'];
+            const count = 25;
 
             for (let i = 0; i < count; i++) {
                 const heart = document.createElement('div');
                 heart.className = 'heart-particle';
                 heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
                 heart.style.left = Math.random() * 100 + '%';
-                heart.style.fontSize = (12 + Math.random() * 25) + 'px';
-                heart.style.animationDuration = (8 + Math.random() * 12) + 's';
-                heart.style.animationDelay = (Math.random() * 15) + 's';
-                heart.style.opacity = 0.2 + Math.random() * 0.4;
+                heart.style.fontSize = (12 + Math.random() * 22) + 'px';
+                heart.style.animationDuration = (10 + Math.random() * 15) + 's';
+                heart.style.animationDelay = (Math.random() * 20) + 's';
+                heart.style.opacity = 0.15 + Math.random() * 0.35;
                 bg.appendChild(heart);
             }
         }
@@ -667,9 +660,7 @@
         function getNextTargetDate() {
             const now = new Date();
             const currentYear = now.getFullYear();
-            let target = new Date(currentYear, 4, 5, 0, 0, 0); // Maio = mês 4
-
-            // Se já passou 05/05 deste ano, mira no próximo ano
+            let target = new Date(currentYear, 4, 5, 0, 0, 0);
             if (now > target) {
                 target = new Date(currentYear + 1, 4, 5, 0, 0, 0);
             }
@@ -682,13 +673,10 @@
             const diff = targetDate - now;
 
             if (diff <= 0) {
-                // Dia chegou! Reseta para o próximo ano
                 document.getElementById('dias').textContent = '🎉';
                 document.getElementById('horas').textContent = '🎉';
                 document.getElementById('minutos').textContent = '🎉';
                 document.getElementById('segundos').textContent = '🎉';
-
-                // Após 5 segundos, começa a contar para o próximo ano
                 setTimeout(() => {
                     targetDate = getNextTargetDate();
                     updateCronometro();
@@ -707,12 +695,11 @@
             document.getElementById('segundos').textContent = String(segundos).padStart(2, '0');
         }
 
-        // Atualiza a cada segundo
         setInterval(updateCronometro, 1000);
         updateCronometro();
 
         // =============================================
-        // TEXTO EMOCIONANTE (efeito letra por letra)
+        // TEXTO EMOCIONANTE
         // =============================================
         const textoCompleto = `Parabéns, gatinha! Hoje é seu dia, tá ficando veia, hein kkk. E lembrando: eu fiz isso de coração, então não liga se estiver ruim ou algo do tipo, não sou tão bom com palavras.
 
@@ -739,18 +726,15 @@ Não vou fazer aquele mega textão, mas eu te amo muito, meu amor. Aproveita seu
                 if (textoIndex < textoCompleto.length) {
                     display.textContent += textoCompleto[textoIndex];
                     textoIndex++;
-                    // Scroll automático
-                    display.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 } else {
                     clearInterval(textoInterval);
                     textoInterval = null;
                     isPlaying = false;
                     btnPlay.style.display = 'none';
                     btnReplay.style.display = 'inline-block';
-                    // Mostra botão extra
                     document.getElementById('btnExtra').classList.add('show');
                 }
-            }, 30); // Velocidade: 30ms por caractere
+            }, 30);
         }
 
         function replayTexto() {
@@ -784,116 +768,213 @@ Não vou fazer aquele mega textão, mas eu te amo muito, meu amor. Aproveita seu
         }
 
         // =============================================
-        // GALÁXIA DE EU TE AMO
+        // GALÁXIA - EU TE AMO CAINDO IGUAL CORAÇÕES
         // =============================================
         const euTeAmoData = [
-            { frase: "Eu te amo", lingua: "Português" },
-            { frase: "I love you", lingua: "Inglês" },
-            { frase: "Je t'aime", lingua: "Francês" },
-            { frase: "Te amo", lingua: "Espanhol" },
-            { frase: "Ich liebe dich", lingua: "Alemão" },
-            { frase: "Ti amo", lingua: "Italiano" },
-            { frase: "Я тебя люблю", lingua: "Russo" },
-            { frase: "愛してる", lingua: "Japonês" },
-            { frase: "我爱你", lingua: "Chinês" },
-            { frase: "사랑해", lingua: "Coreano" },
-            { frase: "انا بحبك", lingua: "Árabe" },
-            { frase: "Mahal kita", lingua: "Filipino" },
-            { frase: "Saya cinta kamu", lingua: "Indonésio" },
-            { frase: "Jag älskar dig", lingua: "Sueco" },
-            { frase: "Ik hou van jou", lingua: "Holandês" },
-            { frase: "Kocham cię", lingua: "Polonês" },
-            { frase: "Miluji tě", lingua: "Tcheco" },
-            { frase: "Szeretlek", lingua: "Húngaro" },
-            { frase: "Seni seviyorum", lingua: "Turco" },
-            { frase: "أنا أحبك", lingua: "Árabe (Egípcio)" },
-            { frase: "Eu amo-te", lingua: "Português (PT)" },
-            { frase: "Ek het jou lief", lingua: "Africâner" },
-            { frase: "Nakupenda", lingua: "Suaíli" },
-            { frase: "Tá grá agam", lingua: "Irlandês" },
-            { frase: "Eg elskar teg", lingua: "Feroês" },
-            { frase: "Minä rakastan sinua", lingua: "Finlandês" },
-            { frase: "Jeg elsker dig", lingua: "Dinamarquês" },
-            { frase: "Volim te", lingua: "Croata" },
-            { frase: "Te iubesc", lingua: "Romeno" },
-            { frase: "Σ'αγαπώ", lingua: "Grego" },
-            { frase: "אני אוהב אותך", lingua: "Hebraico" },
-            { frase: "मैं तुमसे प्यार करता हूँ", lingua: "Hindi" },
-            { frase: "Main tumse pyar karta hoon", lingua: "Hindi (romanizado)" },
-            { frase: "Jeg elsker deg", lingua: "Norueguês" },
-            { frase: "Milujem ťa", lingua: "Eslovaco" },
-            { frase: "Ljubim te", lingua: "Esloveno" },
-            { frase: "Te dua", lingua: "Albanês" },
-            { frase: "Es tevi mīlu", lingua: "Letão" },
-            { frase: "Aš tave myliu", lingua: "Lituano" },
+            { frase: "Eu te amo", lingua: "Português 🇧🇷" },
+            { frase: "I love you", lingua: "Inglês 🇺🇸" },
+            { frase: "Je t'aime", lingua: "Francês 🇫🇷" },
+            { frase: "Te amo", lingua: "Espanhol 🇪🇸" },
+            { frase: "Ich liebe dich", lingua: "Alemão 🇩🇪" },
+            { frase: "Ti amo", lingua: "Italiano 🇮🇹" },
+            { frase: "Я тебя люблю", lingua: "Russo 🇷🇺" },
+            { frase: "愛してる", lingua: "Japonês 🇯🇵" },
+            { frase: "我爱你", lingua: "Chinês 🇨🇳" },
+            { frase: "사랑해", lingua: "Coreano 🇰🇷" },
+            { frase: "أنا أحبك", lingua: "Árabe 🇸🇦" },
+            { frase: "Mahal kita", lingua: "Filipino 🇵🇭" },
+            { frase: "Saya cinta kamu", lingua: "Indonésio 🇮🇩" },
+            { frase: "Jag älskar dig", lingua: "Sueco 🇸🇪" },
+            { frase: "Ik hou van jou", lingua: "Holandês 🇳🇱" },
+            { frase: "Kocham cię", lingua: "Polonês 🇵🇱" },
+            { frase: "Miluji tě", lingua: "Tcheco 🇨🇿" },
+            { frase: "Szeretlek", lingua: "Húngaro 🇭🇺" },
+            { frase: "Seni seviyorum", lingua: "Turco 🇹🇷" },
+            { frase: "Eu amo-te", lingua: "Português PT 🇵🇹" },
+            { frase: "Ek het jou lief", lingua: "Africâner 🇿🇦" },
+            { frase: "Nakupenda", lingua: "Suaíli 🇰🇪" },
+            { frase: "Tá grá agam", lingua: "Irlandês 🇮🇪" },
+            { frase: "Minä rakastan sinua", lingua: "Finlandês 🇫🇮" },
+            { frase: "Jeg elsker dig", lingua: "Dinamarquês 🇩🇰" },
+            { frase: "Volim te", lingua: "Croata 🇭🇷" },
+            { frase: "Te iubesc", lingua: "Romeno 🇷🇴" },
+            { frase: "Σ'αγαπώ", lingua: "Grego 🇬🇷" },
+            { frase: "אני אוהב אותך", lingua: "Hebraico 🇮🇱" },
+            { frase: "मैं तुमसे प्यार करता हूँ", lingua: "Hindi 🇮🇳" },
+            { frase: "Main tumse pyar karta hoon", lingua: "Hindi (Rom.)" },
+            { frase: "Jeg elsker deg", lingua: "Norueguês 🇳🇴" },
+            { frase: "Milujem ťa", lingua: "Eslovaco 🇸🇰" },
+            { frase: "Ljubim te", lingua: "Esloveno 🇸🇮" },
+            { frase: "Te dua", lingua: "Albanês 🇦🇱" },
+            { frase: "Es tevi mīlu", lingua: "Letão 🇱🇻" },
+            { frase: "Aš tave myliu", lingua: "Lituano 🇱🇹" },
             { frase: "Ti voglio bene", lingua: "Italiano (afeto)" },
-            { frase: "Mo grau", lingua: "Gaélico" },
-            { frase: "Rwy'n dy garu di", lingua: "Galês" },
-            { frase: "Tha gaol agam ort", lingua: "Escocês" },
-            { frase: "Is breá liom tú", lingua: "Irlandês" },
-            { frase: "Haere mai", lingua: "Maori" },
-            { frase: "Aloha wau ia 'oe", lingua: "Havaiano" },
-            { frase: "Miyetin", lingua: "Cree" },
-            { frase: "Tlečóo", lingua: "Apache" },
-            { frase: "Pyaar karanga", lingua: "Sindi" },
-            { frase: "Naan unnai kathalikaren", lingua: "Tâmil" },
-            { frase: "Nenu ninnu premistunnanu", lingua: "Telugu" },
-            { frase: "Tumake bhalo basi", lingua: "Bengali" },
-            { frase: "Main tenu pyar karda han", lingua: "Punjabi" },
-            { frase: "Maiṁ tōṁ pyār karadā hāṁ", lingua: "Punjabi (Gurmukhi)" },
-            { frase: "Mē nī'ūḍ'ḍhaṇē prīti karu chu", lingua: "Gujarati" },
-            { frase: "Mī tujhyāvar prēma karatō", lingua: "Marathi" },
-            { frase: "Jīa tujhase pyāra karadā hā̃", lingua: "Saraiki" },
+            { frase: "Rwy'n dy garu di", lingua: "Galês 🏴󠁧󠁢󠁷󠁬󠁳󠁿" },
+            { frase: "Tha gaol agam ort", lingua: "Escocês 🏴󠁧󠁢󠁳󠁣󠁴󠁿" },
+            { frase: "Is breá liom tú", lingua: "Irlandês (Gaélico)" },
+            { frase: "Aloha wau ia 'oe", lingua: "Havaiano 🌺" },
+            { frase: "Naan unnai kathalikaren", lingua: "Tâmil 🇮🇳" },
+            { frase: "Nenu ninnu premistunnanu", lingua: "Telugu 🇮🇳" },
+            { frase: "Tumake bhalo basi", lingua: "Bengali 🇧🇩" },
+            { frase: "Main tenu pyar karda han", lingua: "Punjabi 🇮🇳" },
+            { frase: "Mē nī'ūḍ'ḍhaṇē prīti karu chu", lingua: "Gujarati 🇮🇳" },
+            { frase: "Mī tujhyāvar prēma karatō", lingua: "Marathi 🇮🇳" },
+            { frase: "Miyetin", lingua: "Cree (Indígena)" },
+            { frase: "Tlečóo", lingua: "Apache (Indígena)" },
+            { frase: "Ya tebya lyublyu", lingua: "Russo (Rom.)" },
+            { frase: "Wo ai ni", lingua: "Chinês (Rom.)" },
+            { frase: "Saranghae", lingua: "Coreano (Rom.)" },
+            { frase: "Ana behibek", lingua: "Árabe (Rom.)" },
+            { frase: "Ina son ki", lingua: "Hausa 🇳🇬" },
+            { frase: "Mo ni ife re", lingua: "Yoruba 🇳🇬" },
+            { frase: "A huru m gị n'anya", lingua: "Igbo 🇳🇬" },
+            { frase: "Ndiyakuthanda", lingua: "Xhosa 🇿🇦" },
+            { frase: "Ngiyakuthanda", lingua: "Zulu 🇿🇦" },
+            { frase: "Ech tes eich", lingua: "Luxemburguês 🇱🇺" },
+            { frase: "Më të doj", lingua: "Gheg (Albânia)" },
+            { frase: "Obi mụ gị", lingua: "Igbo 🇳🇬" },
+            { frase: "Jeg elsker deg", lingua: "Norueguês (Bokmål)" },
+            { frase: "Eg elski teg", lingua: "Feroês 🇫🇴" },
+            { frase: "Ég elska þig", lingua: "Islandês 🇮🇸" },
+            { frase: "Haere mai", lingua: "Maori 🇳🇿" },
+            { frase: "Aroha ahau ki a koe", lingua: "Maori (afeto)" },
+            { frase: "Ke a go rata", lingua: "Tswana 🇧🇼" },
+            { frase: "Ndinokuda", lingua: "Shona 🇿🇼" },
+            { frase: "Ndi a ni funa", lingua: "Venda 🇿🇦" },
+            { frase: "Ke a u rata", lingua: "Sesotho 🇱🇸" },
+            { frase: "Ngiyakutsandza", lingua: "Swazi 🇸🇿" },
+            { frase: "Miyéwina", lingua: "Lakota (Indígena)" },
+            { frase: "Kutakuranritta", lingua: "Ainu (Japão)" },
+            { frase: "Luban kita", lingua: "Maguindanao" },
+            { frase: "Kaluguran daka", lingua: "Kapampangan" },
+            { frase: "Iniibig kita", lingua: "Tagalog (formal)" },
+            { frase: "Sumpa kita", lingua: "Ilocano" },
+            { frase: "Ayayaten ka", lingua: "Ilocano (variante)" },
+            { frase: "Ulol", lingua: "Maltês 🇲🇹" },
+            { frase: "Te voli ben", lingua: "Vêneto" },
+            { frase: "Mi ta stima bo", lingua: "Papiamento" },
+            { frase: "Mi amar bo", lingua: "Crioulo de Cabo Verde" },
+            { frase: "Mwen renmen w", lingua: "Crioulo Haitiano 🇭🇹" },
+            { frase: "Mo love ou", lingua: "Crioulo Mauriciano" },
+            { frase: "Dich liebe dich", lingua: "Alemão (Suíço)" },
+            { frase: "Holà", lingua: "Sardo" },
+            { frase: "T'aimi", lingua: "Occitano" },
+            { frase: "T'estimo", lingua: "Catalão 🇦🇩" },
+            { frase: "Te quiero", lingua: "Espanhol (afeto)" },
+            { frase: "Eu gosto de ti", lingua: "Crioulo da Guiné" },
         ];
 
-        function openGalaxy() {
-            const galaxy = document.getElementById('galaxyScreen');
-            const inner = document.getElementById('galaxyInner');
+        let galaxyInterval = null;
+        let galaxyParticles = [];
 
-            // Limpa e recria os cards (mantendo o título)
-            inner.innerHTML = `
-                <h2 class="galaxy-title">💜 Eu Te Amo em Todas as Línguas 💜</h2>
-            `;
-
-            // Adiciona estrelas de fundo
-            for (let i = 0; i < 100; i++) {
+        function createGalaxyStars() {
+            const container = document.getElementById('galaxyContainer');
+            for (let i = 0; i < 150; i++) {
                 const star = document.createElement('div');
                 star.className = 'star-particle';
                 star.style.left = Math.random() * 100 + '%';
                 star.style.top = Math.random() * 100 + '%';
-                star.style.animationDelay = (Math.random() * 5) + 's';
+                star.style.animationDelay = (Math.random() * 6) + 's';
+                star.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
                 star.style.width = (1 + Math.random() * 3) + 'px';
                 star.style.height = star.style.width;
-                inner.appendChild(star);
+                container.appendChild(star);
+            }
+        }
+
+        function spawnEuTeAmo() {
+            const container = document.getElementById('galaxyContainer');
+            const randomItem = euTeAmoData[Math.floor(Math.random() * euTeAmoData.length)];
+
+            const el = document.createElement('div');
+            el.className = 'eu-te-amo-falling';
+            el.innerHTML = `${randomItem.frase} <span class="lingua-tag">${randomItem.lingua}</span>`;
+            
+            el.style.left = (5 + Math.random() * 85) + '%';
+            el.style.fontSize = (14 + Math.random() * 20) + 'px';
+            
+            // Velocidade e delay variados
+            const duration = 12 + Math.random() * 20;
+            el.style.animationDuration = duration + 's';
+            el.style.animationDelay = '0s';
+            
+            // Rotação inicial aleatória
+            el.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+            
+            // Opacidade variada
+            el.style.opacity = 0.3 + Math.random() * 0.5;
+            
+            container.appendChild(el);
+            galaxyParticles.push(el);
+
+            // Remove após a animação terminar
+            setTimeout(() => {
+                if (el.parentNode) {
+                    el.parentNode.removeChild(el);
+                    const idx = galaxyParticles.indexOf(el);
+                    if (idx > -1) galaxyParticles.splice(idx, 1);
+                }
+            }, duration * 1000);
+        }
+
+        function openGalaxy() {
+            const galaxy = document.getElementById('galaxyScreen');
+            const container = document.getElementById('galaxyContainer');
+            
+            // Limpa partículas anteriores se houver
+            galaxyParticles.forEach(p => {
+                if (p.parentNode) p.parentNode.removeChild(p);
+            });
+            galaxyParticles = [];
+            container.innerHTML = '';
+            
+            if (galaxyInterval) {
+                clearInterval(galaxyInterval);
+                galaxyInterval = null;
             }
 
-            // Adiciona os cards
-            euTeAmoData.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'eu-te-amo-card';
-                card.innerHTML = `
-                    <div class="frase">${item.frase}</div>
-                    <div class="lingua">${item.lingua}</div>
-                `;
-                inner.appendChild(card);
-            });
+            // Cria estrelas
+            createGalaxyStars();
 
             galaxy.style.display = 'block';
             setTimeout(() => {
                 galaxy.classList.add('active');
             }, 50);
 
-            // Scroll suave para o topo da galáxia
-            const container = document.getElementById('galaxyContainer');
-            container.scrollTo({
-                top: 0,
-                left: 0,
-                behavior: 'smooth'
-            });
+            // Começa a spawnar eu te amo caindo
+            // Primeiro lote inicial
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => spawnEuTeAmo(), i * 200);
+            }
+
+            // Depois mantém spawn contínuo
+            galaxyInterval = setInterval(() => {
+                // Spawna 1-3 por vez
+                const count = 1 + Math.floor(Math.random() * 3);
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => spawnEuTeAmo(), i * 150);
+                }
+            }, 600);
         }
 
         function closeGalaxy() {
             const galaxy = document.getElementById('galaxyScreen');
+            
+            if (galaxyInterval) {
+                clearInterval(galaxyInterval);
+                galaxyInterval = null;
+            }
+
+            // Remove todos os eu-te-amo caindo
+            galaxyParticles.forEach(p => {
+                if (p.parentNode) p.parentNode.removeChild(p);
+            });
+            galaxyParticles = [];
+            
+            // Remove estrelas
+            const stars = galaxy.querySelectorAll('.star-particle');
+            stars.forEach(s => s.remove());
+
             galaxy.classList.remove('active');
             setTimeout(() => {
                 galaxy.style.display = 'none';
@@ -901,67 +982,8 @@ Não vou fazer aquele mega textão, mas eu te amo muito, meu amor. Aproveita seu
         }
 
         // =============================================
-        // DRAG DA GALÁXIA (movimento livre)
-        // =============================================
-        let isDragging = false;
-        let startX, startY;
-        let scrollLeft, scrollTop;
-
-        const galaxyContainer = document.getElementById('galaxyContainer');
-
-        galaxyContainer.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            galaxyContainer.style.cursor = 'grabbing';
-            startX = e.pageX - galaxyContainer.offsetLeft;
-            startY = e.pageY - galaxyContainer.offsetTop;
-            scrollLeft = galaxyContainer.scrollLeft;
-            scrollTop = galaxyContainer.scrollTop;
-        });
-
-        galaxyContainer.addEventListener('mouseleave', () => {
-            isDragging = false;
-            galaxyContainer.style.cursor = 'grab';
-        });
-
-        galaxyContainer.addEventListener('mouseup', () => {
-            isDragging = false;
-            galaxyContainer.style.cursor = 'grab';
-        });
-
-        galaxyContainer.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            e.preventDefault();
-            const x = e.pageX - galaxyContainer.offsetLeft;
-            const y = e.pageY - galaxyContainer.offsetTop;
-            const walkX = (x - startX) * 1.5;
-            const walkY = (y - startY) * 1.5;
-            galaxyContainer.scrollLeft = scrollLeft - walkX;
-            galaxyContainer.scrollTop = scrollTop - walkY;
-        });
-
-        // Touch support
-        let touchStartX, touchStartY;
-        galaxyContainer.addEventListener('touchstart', (e) => {
-            touchStartX = e.touches[0].pageX - galaxyContainer.offsetLeft;
-            touchStartY = e.touches[0].pageY - galaxyContainer.offsetTop;
-            scrollLeft = galaxyContainer.scrollLeft;
-            scrollTop = galaxyContainer.scrollTop;
-        }, { passive: true });
-
-        galaxyContainer.addEventListener('touchmove', (e) => {
-            if (!e.touches.length) return;
-            const x = e.touches[0].pageX - galaxyContainer.offsetLeft;
-            const y = e.touches[0].pageY - galaxyContainer.offsetTop;
-            const walkX = (x - touchStartX) * 1.5;
-            const walkY = (y - touchStartY) * 1.5;
-            galaxyContainer.scrollLeft = scrollLeft - walkX;
-            galaxyContainer.scrollTop = scrollTop - walkY;
-        }, { passive: true });
-
-        // =============================================
         // INICIALIZAÇÃO
         // =============================================
-        // Pré-carrega o display vazio
         document.getElementById('textoDisplay').textContent = '💜 Clique no botão para ler a mensagem...';
     </script>
 </body>
